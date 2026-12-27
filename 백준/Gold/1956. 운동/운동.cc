@@ -1,45 +1,42 @@
 #include <iostream>
+#include <algorithm>
+#include <queue>
+#include <vector>
 using namespace std;
-
-int v, e;
-// 사이클을 찾는다
-int dp[401][401];
+int V, E;
+int dist[401][401];
 int ans = 987654321;
 int main()
 {
-    cin >> v >> e;
-    for (int i = 1; i <= v; i++)
+    cin >> V >> E;
+    for (int i = 1; i <= V; i++)
     {
-        for (int j = 1; j <= v; j++)
+        for (int j = 1; j <= V; j++)
         {
-            dp[i][j] = 987654321;
+            dist[i][j] = 987654321;
         }
     }
-    for (int i = 0; i < e; i++)
+    for (int i = 0; i < E; i++)
     {
         int a, b, c;
         cin >> a >> b >> c;
-        dp[a][b] = c;
+        dist[a][b] = c;
     }
-    for (int k = 1; k <= v; k++)
+    for (int k = 1; k <= V; k++)
     {
-        // k는 거쳐가는 값
-        for (int i = 1; i <= v; i++)
+        for (int i = 1; i <= V; i++)
         {
-            for (int j = 1; j <= v; j++)
+            for (int j = 1; j <= V; j++)
             {
-                dp[i][j] = min(dp[i][j], dp[i][k] + dp[k][j]);
+                dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]);
             }
         }
     }
-    for (int k = 1; k <= v; k++)
+    for (int k = 1; k <= V; k++)
     {
-        for (int i = 1; i <= v; i++)
+        for (int i = 1; i <= V; i++)
         {
-            if (k == i)
-                continue;
-            dp[i][i] = min(dp[i][k] + dp[k][i], dp[i][i]);
-            ans = min(dp[i][i], ans);
+            ans = min(ans, dist[i][k] + dist[k][i]);
         }
     }
     if (ans == 987654321)
